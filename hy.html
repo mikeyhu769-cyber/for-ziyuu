@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Ziyu ❤️</title>
+    <style>
+        body { background-color: #fce4ec; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; font-family: 'Poppins', sans-serif; overflow: hidden; }
+        .instruction { position: absolute; top: 20%; color: #ad1457; font-weight: 600; animation: blink 1.5s infinite; text-align: center; width: 100%; }
+        @keyframes blink { 50% { opacity: 0.3; } }
+        .envelope-wrapper { position: relative; cursor: pointer; z-index: 5; transition: 0.3s; width: 280px; height: 180px; }
+        .envelope { position: absolute; width: 100%; height: 100%; background-color: #ff4d6d; border-radius: 0 0 10px 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); z-index: 2; }
+        .letter { position: absolute; bottom: 5px; left: 5%; width: 90%; height: 90%; background: white; padding: 20px; box-sizing: border-box; transition: 0.8s ease-in-out; z-index: 1; border-radius: 5px; text-align: center; }
+        .envelope-wrapper.open .letter { transform: translateY(-130px); height: 260px; z-index: 3; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .heart-seal { position: absolute; top: 45%; left: 50%; width: 30px; height: 30px; background: #d81b60; transform: translate(-50%, -50%) rotate(45deg); z-index: 4; transition: 0.5s; }
+        .heart-seal:before, .heart-seal:after { content: ""; position: absolute; width: 30px; height: 30px; background: #d81b60; border-radius: 50%; }
+        .heart-seal:before { top: -15px; left: 0; }
+        .heart-seal:after { left: -15px; top: 0; }
+        .envelope-wrapper.open .heart-seal { opacity: 0; }
+        h2 { color: #ff4d6d; margin: 0 0 10px 0; font-family: 'Dancing Script', cursive; font-size: 28px; }
+        p { font-size: 14px; color: #444; line-height: 1.4; margin: 5px 0; }
+        .surprise-box { margin-top: 15px; padding: 10px; background: #fff0f3; border-radius: 5px; border-left: 4px solid #ff4d6d; font-size: 12px; color: #ad1457; text-align: left; display: none; }
+        .envelope-wrapper.open .surprise-box { display: block; }
+        .heart-particle { position: absolute; background-color: #ff4d6d; width: 15px; height: 15px; transform: rotate(45deg); pointer-events: none; }
+        .heart-particle::before, .heart-particle::after { content: ''; width: 15px; height: 15px; background-color: #ff4d6d; border-radius: 50%; position: absolute; }
+        .heart-particle::before { top: -8px; left: 0; }
+        .heart-particle::after { left: -8px; top: 0; }
+        @keyframes heartFall { 0% { transform: translateY(-10vh) rotate(45deg); opacity: 0; } 10% { opacity: 0.8; } 100% { transform: translateY(100vh) rotate(45deg); opacity: 0; } }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="instruction">Tap the heart to open, Ziyu! 💌</div>
+
+    <div class="envelope-wrapper" onclick="openLetter()">
+        <div class="letter">
+            <h2>Hey Ziyu,</h2>
+            <p><i>"Secrets I have held in my heart..."</i></p>
+            <p>I just wanted to say that <b>I just wanna be yours.</b> ❤️</p>
+            <div class="surprise-box">
+                <b>A little reminder:</b><br>
+                No matter what, I'll always be here to support you. You're amazing and I truly care for you! ✨
+            </div>
+        </div>
+        <div class="envelope"></div>
+        <div class="heart-seal"></div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://files.catbox.moe/2862p9.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function openLetter() {
+            const wrapper = document.querySelector('.envelope-wrapper');
+            const music = document.getElementById('bgMusic');
+            
+            if(!wrapper.classList.contains('open')) {
+                wrapper.classList.add('open');
+                // Music tabhi bajega jab click hoga
+                music.play().catch(e => console.log("Music blocked by browser. Click again!"));
+                startHearts();
+            } else {
+                wrapper.classList.remove('open');
+                music.pause();
+            }
+        }
+
+        function startHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-particle');
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animation = `heartFall ${Math.random() * 3 + 2}s linear forwards`;
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }, 400);
+        }
+    </script>
+</body>
+</html>
